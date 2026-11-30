@@ -230,6 +230,8 @@ firewall:
 New-NetFirewallRule -DisplayName "switchyard" -Direction Inbound -Protocol TCP -LocalPort 9481 -Action Allow
 ```
 
+To export the Docker host itself, set `host_address` as well (see [The Docker host](#the-docker-host)).
+
 ### The Docker host
 
 With `host: true` the exporting agent offers the Docker host itself as the pseudo container `host`:
@@ -237,10 +239,18 @@ With `host: true` the exporting agent offers the Docker host itself as the pseud
 per partner, `local_host` for `local` names. Where it is on, `host` always means the Docker host.
 
 - The agent connects to `host_address` if set, else to `host.docker.internal`; if neither is given,
-  `host` is refused. On Docker Desktop `host.docker.internal` is the PC itself; on Linux it needs
-  `extra_hosts: ["host.docker.internal:host-gateway"]` on the agent. Services bound only to
-  `127.0.0.1` are not reachable; a service bound only to one address needs that address as
-  `host_address`.
+  `host` is refused. There is no fallback to the network gateway. On Docker Desktop
+  `host.docker.internal` is the PC itself; on Linux it needs
+  `extra_hosts: ["host.docker.internal:host-gateway"]` on the agent. Without Docker Desktop on
+  Windows, set `host_address`. Services bound only to `127.0.0.1` are not reachable; a service bound
+  only to one address needs that address as `host_address`.
+- `host_address` is a top-level key and must be an IP address, e.g. the host's LAN address or the
+  gateway of the agent's network (`docker network inspect`, `IPAM` / `Gateway`):
+
+  ```yaml
+  host: true
+  host_address: 192.168.1.10
+  ```
 - The connection passes the host firewall: allow the agent's network for those ports, e.g.
   `ufw allow from 172.17.0.0/16 to any port 22`.
 
@@ -272,7 +282,7 @@ over `-config`: the health check reads the configuration the same way and does n
 | `host` | `false` | export the Docker host as `host` |
 | `partners[].host` | `host` | the same for this partner only |
 | `local_host` | `host` | the same for `local` names |
-| `host_address` | `host.docker.internal` | the Docker host's address for `host` |
+| `host_address` | `host.docker.internal` | IP address of the Docker host for `host` |
 
 ## Monitoring
 
