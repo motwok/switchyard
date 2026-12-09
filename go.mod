@@ -5,7 +5,7 @@ go 1.27.3
 require (
 	github.com/Microsoft/go-winio v0.6.4
 	github.com/miekg/dns v1.1.74
-	gopkg.in/yaml.v3 v3.0.1
+	go.yaml.in/yaml/v3 v3.0.6
 )
 
 require (

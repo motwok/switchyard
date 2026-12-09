@@ -13,7 +13,7 @@ Third-party components
 switchyard is written in Go. The binary contains:
 
 - the Go standard library, BSD-3-Clause license, Copyright The Go Authors.
-- gopkg.in/yaml.v3, MIT and Apache-2.0 licenses.
+- go.yaml.in/yaml/v3, MIT and Apache-2.0 licenses.
 - github.com/miekg/dns, BSD-3-Clause license.
 - github.com/Microsoft/go-winio (Windows binary only), MIT license.
 
