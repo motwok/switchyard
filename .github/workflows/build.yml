@@ -212,7 +212,7 @@ jobs:
 
   release:
     name: Release images
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
     needs: [unit, unit-windows, integration, npm, windows, coverage]
     runs-on: ubuntu-latest
     permissions:
