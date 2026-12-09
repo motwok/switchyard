@@ -146,7 +146,7 @@ func TestPipeHalfClose(t *testing.T) {
 		_, _ = io.Copy(c, c)
 		c.Close()
 	}()
-	x, _ := net.Dial("tcp", l.Addr().String())
+	x := dialTCP(t, l.Addr().String())
 	cl, sv := net.Pipe()
 	var in, out int64
 	done := make(chan struct{})
@@ -385,7 +385,7 @@ func TestPipeReset(t *testing.T) {
 		_ = c.(*net.TCPConn).SetLinger(0)
 		c.Close()
 	}()
-	x, _ := net.Dial("tcp", l.Addr().String())
+	x := dialTCP(t, l.Addr().String())
 	cl, sv := net.Pipe()
 	defer cl.Close()
 	done := make(chan struct{})
@@ -429,8 +429,8 @@ func TestPipeResetPropagates(t *testing.T) {
 		errc <- err
 		d.Close()
 	}()
-	x, _ := net.Dial("tcp", l.Addr().String())
-	y, _ := net.Dial("tcp", l.Addr().String())
+	x := dialTCP(t, l.Addr().String())
+	y := dialTCP(t, l.Addr().String())
 	go Pipe(wrapped{y}, x, func(string, int64) {})
 	c := <-resetter
 	_ = c.(*net.TCPConn).SetLinger(0)
@@ -461,4 +461,13 @@ func (m *Manager) setAddr(idx int, a string) {
 	s.mu.Lock()
 	s.addr = a
 	s.mu.Unlock()
+}
+
+func dialTCP(t *testing.T, addr string) net.Conn {
+	t.Helper()
+	c, err := net.Dial("tcp", addr)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return c
 }
