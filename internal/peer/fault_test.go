@@ -261,14 +261,13 @@ func TestPingStopsOnCancel(t *testing.T) {
 func TestRedialWriteFails(t *testing.T) {
 	a, _ := pair(t, true, false)
 	// Count the writes of one dial alone (no wrapper is shared), then fail the write after it.
-	probe := &countConn{}
-	a.setWrap(func(c net.Conn) net.Conn { probe.Conn = c; return probe })
+	a.setWrap(func(c net.Conn) net.Conn { return &countConn{Conn: c} })
 	c, err := a.dial(context.Background(), 0, wire.KindStream)
 	a.setWrap(nil)
 	if err != nil {
 		t.Fatal(err)
 	}
-	n := probe.writes.Load()
+	n := c.Conn.NetConn().(*countConn).writes.Load()
 	c.Close()
 	a.setWrap(func(c net.Conn) net.Conn { return &countConn{Conn: c, failAt: n + 1} })
 	sp := takeSpares(t, a)
