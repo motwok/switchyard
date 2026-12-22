@@ -45,7 +45,7 @@ flowchart LR
 ```
 
 A failed smoke test leaves the `:X.Y.Z` tags in the registry as a diagnostic; `:latest` never points to
-them, and the next attempt at the same version overwrites them.
+them, and the next attempt at the same version overwrites them. GitHub notifies the maintainer.
 
 ## Version numbers
 

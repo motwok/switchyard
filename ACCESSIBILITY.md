@@ -14,7 +14,7 @@ and the container log.
 - **Other programs:** Nginx Proxy Manager, which is often used together with switchyard, has its own web
   interface. Please report barriers there to that project.
 - **Diagrams:** the documentation contains Mermaid diagrams, which screen readers may not read in a useful
-  way. If the text around a diagram does not say the same, please report it.
+  way. The text around each diagram says the same; if something is missing there, please report it.
 - **Language:** messages and documentation are in English only.
 
 ## Reporting a barrier
